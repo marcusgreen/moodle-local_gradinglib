@@ -1,0 +1,102 @@
+/* ---------------------------------------------------------------------------
+ * Popout overlay.
+ * mod_assign pops a grading field out as a fixed box with all four insets at 20%.
+ * For a grading form watched by amd/src/popout.js (which adds
+ * .local_gradinglib-popout) the box is anchored at its top-left corner instead, so the browser's
+ * resize handle can grow it towards the bottom right, and it is kept inside the
+ * viewport. The header and content are a flex column, so the content fills
+ * whatever height is left.
+ * Normal in-panel grading keeps its original table layout.
+ * ------------------------------------------------------------------------- */
+.path-mod-assign [data-region="grade-panel"] .fitem.popout.local_gradinglib-popout {
+    right: auto;
+    bottom: auto;
+    width: 60vw;
+    height: 60vh;
+    min-width: 320px;
+    min-height: 240px;
+    max-width: calc(80vw - 1rem);
+    max-height: calc(80vh - 1rem);
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+/* Maximised with the button added by amd/src/popout.js. */
+.path-mod-assign [data-region="grade-panel"] .fitem.popout.local_gradinglib-popout.local_gradinglib-maximised {
+    inset: 1rem;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+}
+
+/* Resize grip added by amd/src/popout.js; works with the keyboard and a pointer. */
+.local_gradinglib-resizegrip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 0;
+    border-bottom-right-radius: inherit;
+    background:
+        linear-gradient(
+            135deg,
+            transparent 55%,
+            var(--bs-secondary-color) 55%,
+            var(--bs-secondary-color) 62%,
+            transparent 62%,
+            transparent 75%,
+            var(--bs-secondary-color) 75%,
+            var(--bs-secondary-color) 82%,
+            transparent 82%
+        );
+    cursor: nwse-resize;
+    touch-action: none;
+}
+
+.local_gradinglib-resizegrip:focus-visible {
+    outline: 2px solid var(--bs-focus-ring-color, var(--bs-primary));
+    outline-offset: -2px;
+}
+
+.fitem:not(.popout) > * > .local_gradinglib-maximise,
+.fitem:not(.popout) > [data-region="local_gradinglib-popoutcontrols"],
+.local_gradinglib-maximised [data-region="local_gradinglib-popoutcontrols"] .local_gradinglib-resizegrip {
+    display: none;
+}
+
+.fitem.popout .local_gradinglib-maximise {
+    float: right;
+}
+
+.path-mod-assign [data-region="grade-panel"] .fitem.popout.local_gradinglib-popout > .felement {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+.path-mod-assign [data-region="grade-panel"] .fitem.popout.local_gradinglib-popout > :not(.felement) {
+    flex: none;
+}
+
+/* On small screens fill the screen; there is no room left to resize into. */
+@media (max-width: 575.98px) {
+    .path-mod-assign [data-region="grade-panel"] .fitem.popout.local_gradinglib-popout {
+        inset: 0.5rem;
+        width: auto;
+        height: auto;
+        max-width: none;
+        max-height: none;
+    }
+
+    .fitem.popout .local_gradinglib-maximise,
+    .fitem.popout [data-region="local_gradinglib-popoutcontrols"] {
+        display: none;
+    }
+}
