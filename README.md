@@ -24,8 +24,7 @@ names in.
 ## Who uses it
 
 - A fork of core's marking guide, not released yet
-- [Matrix](https://github.com/marcusgreen/moodle-gradingform_matrix), `gradingform_matrix`, still has its own copies of this
-  code and is to switch next
+- [Matrix](https://github.com/marcusgreen/moodle-gradingform_matrix), `gradingform_matrix`
 
 ## Using it in a grading method
 
