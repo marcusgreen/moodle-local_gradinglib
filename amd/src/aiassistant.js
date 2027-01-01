@@ -126,9 +126,10 @@ class Conversation {
      * Adds a message to the conversation.
      *
      * @param {String} who 'you', 'assistant' or 'error'
-     * @param {String} text plain text
+     * @param {String} text plain text, shown when there is no HTML
+     * @param {String} html from the server, which made it safe
      */
-    addMessage(who, text) {
+    addMessage(who, text, html = '') {
         const empty = this.log.querySelector(SELECTORS.EMPTY);
         if (empty) {
             empty.remove();
@@ -137,9 +138,13 @@ class Conversation {
         message.className = `local_gradinglib-ai-message local_gradinglib-ai-${who}`;
         const label = document.createElement('strong');
         label.textContent = this.strings[who];
-        const body = document.createElement('p');
+        const body = document.createElement(html ? 'div' : 'p');
         body.className = 'mb-0';
-        body.textContent = text;
+        if (html) {
+            body.innerHTML = html;
+        } else {
+            body.textContent = text;
+        }
         message.append(label, body);
         this.log.append(message);
         this.log.scrollTop = this.log.scrollHeight;
@@ -172,7 +177,7 @@ class Conversation {
         try {
             const result = await aiTurn(this.component, this.areaid, instruction, this.selectedSources(),
                 this.history, this.proposal);
-            this.addMessage('assistant', result.message || this.strings.noreply);
+            this.addMessage('assistant', this.strings.noreply, result.messagehtml);
             if (result.error) {
                 this.addMessage('error', await getString('aiproposalinvalid', 'local_gradinglib', result.error));
             }

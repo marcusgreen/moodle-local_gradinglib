@@ -100,6 +100,20 @@ final class text_formatter_test extends \advanced_testcase {
         $this->assertSame('Good, work, one, two', $text);
     }
 
+    public function test_ai_message(): void {
+        $html = fn(string $message): string => text_formatter::ai_message_html($message, \context_system::instance());
+        $this->assertStringContainsString('<strong>Evidence</strong> to 40', $html('I raised **Evidence** to 40.'));
+        $this->assertMatchesRegularExpression('~<li>one</li>~', $html("Changes:\n\n- one\n- two"));
+        $this->assertStringContainsString('<p><strong>Changes</strong></p>', $html('## Changes'));
+        $this->assertStringContainsString('&lt;script&gt;', $html('<script>alert(1)</script>'));
+        $this->assertSame('', $html(''));
+
+        // Nothing that loads or leads to another site.
+        $message = $html('See ![x](https://example.com/?secret) and [this page](https://example.com/).');
+        $this->assertStringContainsString('this page', $message);
+        $this->assertDoesNotMatchRegularExpression('~<(img|a)\b~', $message);
+    }
+
     public function test_filters_run(): void {
         global $CFG;
         require_once($CFG->libdir . '/filterlib.php');

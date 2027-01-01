@@ -63,6 +63,21 @@ class text_formatter {
     }
 
     /**
+     * Formats a message from an AI, with text formatting, lists and code only.
+     *
+     * Links and images are left out, as an image could send data to another site as soon as it is shown.
+     *
+     * @param string $message Markdown
+     * @param context $context where the message is shown
+     * @return string HTML that is safe to show
+     */
+    public static function ai_message_html(string $message, context $context): string {
+        $html = self::remark_html($message, $context);
+        $html = preg_replace(['~<h[1-6][^>]*>~i', '~</h[1-6]>~i'], ['<p><strong>', '</strong></p>'], $html);
+        return strip_tags($html, ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'code', 'pre', 'blockquote']);
+    }
+
+    /**
      * Converts a remark to plain text on one line, without the Markdown, for a download or an accessible name.
      *
      * @param string $remark

@@ -22,6 +22,7 @@ use core_external\external_single_structure;
 use core_external\external_value;
 use local_gradinglib\ai\assistant;
 use local_gradinglib\ai\reply_parser;
+use local_gradinglib\text_formatter;
 use moodle_exception;
 
 /**
@@ -111,6 +112,7 @@ abstract class ai_turn extends ai_service {
 
         return [
             'message' => $result['message'],
+            'messagehtml' => text_formatter::ai_message_html($result['message'], $context),
             'proposal' => $result['proposal'] ? json_encode($result['proposal'], JSON_UNESCAPED_UNICODE) : '',
             'preview' => $result['proposal'] ? $form->preview($result['proposal']) : '',
             'error' => (string)$result['error'],
@@ -125,7 +127,8 @@ abstract class ai_turn extends ai_service {
      */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
-            'message' => new external_value(PARAM_RAW, 'The assistant\'s message, plain text'),
+            'message' => new external_value(PARAM_RAW, 'The assistant\'s message, as it was written'),
+            'messagehtml' => new external_value(PARAM_RAW, 'The message as HTML'),
             'proposal' => new external_value(PARAM_RAW, 'The proposed form as JSON, or empty'),
             'preview' => new external_value(PARAM_RAW, 'The proposed form rendered as HTML, or empty'),
             'error' => new external_value(PARAM_TEXT, 'Why a proposed form was rejected, or empty'),
