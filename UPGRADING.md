@@ -2,6 +2,11 @@
 
 List every change here that a grading method has to follow, newest first.
 
+## 0.3.0
+
+- New: `local_gradinglib/commentchooser` and the template `local_gradinglib/comment_button`, for inserting frequently used
+  comments into remarks. Nothing has to change in a method that doesn't use them.
+
 ## 0.2.0
 
 - A method that depends on the library and has a `settings.php` now gets a page under **Site administration > Grades >

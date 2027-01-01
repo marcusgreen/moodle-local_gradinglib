@@ -17,6 +17,7 @@ because a grading method needs it.
 | `grade_calculator` | The interface for calculating a grade |
 | `method_settings` | Puts the settings of each method that uses the library in Site administration |
 | `local_gradinglib/popout` | Adds a maximise button and a resize grip to the popped-out grading form in an assignment |
+| `local_gradinglib/commentchooser` | Lets a marker insert a frequently used comment into a remark |
 | `local_gradinglib/repository`, `renderTexts()` | Shows Markdown texts as they will look, through the web service `local_gradinglib_render_text` |
 
 The classes are in the namespace `local_gradinglib`. Each grading method keeps its own database tables, and passes their
@@ -32,7 +33,7 @@ names in.
 In `version.php`:
 
 ```php
-$plugin->dependencies = ['local_gradinglib' => 2027010100];
+$plugin->dependencies = ['local_gradinglib' => 2027010101];
 ```
 
 In the controller, name your tables and fields once:
@@ -63,6 +64,29 @@ import * as Popout from 'local_gradinglib/popout';
 
 Popout.watch(root);
 ```
+
+### Frequently used comments
+
+Comments have the same shape as criteria without levels, so `criteria_repository` can store them in a table of their own. On
+the grading form, give the texts to the form as JSON and put a button beside each remark:
+
+```html
+<div id="myform" data-local_gradinglib-comments="{{commentsjson}}">
+    <textarea id="remark-1"></textarea>
+    {{> local_gradinglib/comment_button }}
+</div>
+```
+
+`comment_button` needs `target`, the id of the textarea. Then:
+
+```js
+import * as CommentChooser from 'local_gradinglib/commentchooser';
+
+CommentChooser.watch(root);
+```
+
+Comments are inserted as plain text, exactly as written. Put them on the page only for people who grade: nothing else hides
+them from students.
 
 ### Settings
 
