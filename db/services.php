@@ -25,6 +25,13 @@
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
+    'local_gradinglib_render_remark' => [
+        'classname' => 'local_gradinglib\\external\\render_remark',
+        'description' => 'Format a remark as Markdown, so that the marker can check it before saving.',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'moodle/grade:viewall',
+    ],
     'local_gradinglib_render_text' => [
         'classname' => 'local_gradinglib\\external\\render_text',
         'description' => 'Render criterion and level texts as Markdown for the grading form editor.',

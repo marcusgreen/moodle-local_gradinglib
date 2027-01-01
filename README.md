@@ -17,6 +17,8 @@ because a grading method needs it.
 | `grade_calculator` | The interface for calculating a grade |
 | `method_settings` | Puts the settings of each method that uses the library in Site administration |
 | `local_gradinglib/popout` | Adds a maximise button and a resize grip to the popped-out grading form in an assignment |
+| `text_formatter` | Turns a remark written in Markdown into safe HTML, or into plain text |
+| `local_gradinglib/remarkpreview` | Shows a marker how a remark will look |
 | `local_gradinglib/commentchooser` | Lets a marker insert a frequently used comment into a remark |
 | `local_gradinglib/repository`, `renderTexts()` | Shows Markdown texts as they will look, through the web service `local_gradinglib_render_text` |
 
@@ -33,7 +35,7 @@ names in.
 In `version.php`:
 
 ```php
-$plugin->dependencies = ['local_gradinglib' => 2027010101];
+$plugin->dependencies = ['local_gradinglib' => 2027010102];
 ```
 
 In the controller, name your tables and fields once:
@@ -87,6 +89,14 @@ CommentChooser.watch(root);
 
 Comments are inserted as plain text, exactly as written. Put them on the page only for people who grade: nothing else hides
 them from students.
+
+### Markdown in remarks
+
+`text_formatter::remark_html($remark, $context)` shows HTML as it was typed and keeps line breaks.
+`remark_plain_text()` gives the same without formatting, for downloads. Save remarks with the format `FORMAT_MARKDOWN`.
+
+For the hint and the **Preview** button, render `local_gradinglib/remark_preview` under each remark with `target`, the id of
+the textarea, and `contextid`. Then call `watch(root)` of `local_gradinglib/remarkpreview`.
 
 ### Settings
 
