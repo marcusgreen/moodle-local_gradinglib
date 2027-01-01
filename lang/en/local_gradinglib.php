@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['insertcomment'] = 'Insert frequently used comment';
 $string['invalidrequest'] = 'The request is not valid.';
 $string['pluginname'] = 'Grading library';
 $string['popoutmaximise'] = 'Maximise grading form';

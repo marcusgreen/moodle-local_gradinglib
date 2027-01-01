@@ -100,3 +100,9 @@
         display: none;
     }
 }
+
+/* Frequently used comments, inserted by amd/src/commentchooser.js. They keep the line breaks they were written with. */
+.local_gradinglib-comments > button {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
