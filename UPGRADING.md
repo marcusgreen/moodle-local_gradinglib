@@ -2,6 +2,12 @@
 
 List every change here that a grading method has to follow, newest first.
 
+## 0.2.0
+
+- A method that depends on the library and has a `settings.php` now gets a page under **Site administration > Grades >
+  Grading methods**. Remove any settings page of your own. The values stay where they are, under the method's name.
+  Link to the page with `\local_gradinglib\method_settings::url()`.
+
 ## 0.1.0
 
 First version. The code comes from `gradingform_matrix`:
