@@ -106,3 +106,33 @@
     white-space: pre-line;
     overflow-wrap: anywhere;
 }
+
+/* AI assistant. */
+.local_gradinglib-ai-log {
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.local_gradinglib-ai-message {
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--bs-border-radius);
+}
+
+.local_gradinglib-ai-message p {
+    white-space: pre-wrap;
+}
+
+.local_gradinglib-ai-you {
+    background: var(--bs-tertiary-bg);
+}
+
+.local_gradinglib-ai-error {
+    background: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger-text-emphasis);
+}
+
+.local_gradinglib-ai-preview {
+    max-height: 60vh;
+    overflow: auto;
+}

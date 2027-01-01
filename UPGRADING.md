@@ -2,6 +2,14 @@
 
 List every change here that a grading method has to follow, newest first.
 
+## 0.5.0
+
+- New: an AI assistant that proposes grading forms, see `README.md`. Nothing has to change in a method that doesn't use it.
+  It comes from `gradingform_matrix`, where `local\framework\ai\<class>` is now `\local_gradinglib\ai\<class>`:
+  - `prompt_builder` takes what a form is and its JSON structure as its first two arguments.
+  - `reply_parser` takes a function that checks a proposal, rather than an importer.
+  - The result of the web service for applying a proposal has no `criteria` any more.
+
 ## 0.4.0
 
 - New: `text_formatter` turns a remark written in Markdown into safe HTML or plain text, and `local_gradinglib/remarkpreview`

@@ -24,6 +24,33 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['aiapply'] = 'Apply as draft';
+$string['aiassistant'] = 'AI assistant';
+$string['aiassistantname'] = 'Assistant';
+$string['aiconversation'] = 'Conversation';
+$string['aiconversationempty'] = 'Ask for a grading form, or for changes to the current one.';
+$string['aidisabled'] = 'The AI assistant is turned off for this site.';
+$string['aidisclaimer'] = 'The assistant reads the course material you select and sends it to the site\'s AI provider. AI can make mistakes: check the proposed form before you use it.';
+$string['aierror'] = 'The AI request failed: {$a}';
+$string['aierrorempty'] = 'The AI system returned an empty reply.';
+$string['aiformused'] = 'This grading form has already been used for grading, so it can\'t be replaced.';
+$string['aiinstruction'] = 'Instruction';
+$string['aiinvalidrequest'] = 'The request to the AI assistant is not valid.';
+$string['ainoreply'] = 'The assistant did not add a message.';
+$string['aipolicynotaccepted'] = 'Accept the AI policy before using the AI assistant.';
+$string['aipreview'] = 'Proposed grading form';
+$string['aipreviewempty'] = 'The grading form the assistant proposes will appear here.';
+$string['aiproposalinvalid'] = 'The assistant proposed a grading form that is not valid: {$a}';
+$string['aisend'] = 'Send';
+$string['aisize'] = 'Selected material: about {$a->used} of {$a->budget} characters.';
+$string['aisizeover'] = 'Selected material: about {$a->used} characters. Only {$a->budget} are sent, so longer material is shortened.';
+$string['aisourcelength'] = 'about {$a} characters';
+$string['aisources'] = 'Course material to read';
+$string['aisourcesnone'] = 'There is no course material the assistant can read.';
+$string['aistartagain'] = 'Start again';
+$string['aiunavailable'] = 'The AI assistant is not available. AI tools may be turned off for this course, or no AI provider is enabled for generating text.';
+$string['aiworking'] = 'Waiting for the AI…';
+$string['aiyou'] = 'You';
 $string['insertcomment'] = 'Insert frequently used comment';
 $string['invalidrequest'] = 'The request is not valid.';
 $string['markdownhint'] = 'You can use Markdown, such as **bold**.';

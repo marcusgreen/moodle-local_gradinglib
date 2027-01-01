@@ -31,6 +31,10 @@ Guidance for AI coding assistants, and for people new to the code. Keep it short
 
 ## Traps
 
+- **The AI web services take the grading method from the namespace of the class that extends them,** and look for its
+  `local\ai_form`. The tests of the methods cover them.
+- **Text in `ai\form` that the AI or the browser sends is not safe.** Each method's `validate()` checks it, and `preview()`
+  has to escape or format it, because the panel shows the result as HTML.
 - **A field that isn't in the lists given to `criteria_repository` is not loaded, compared or saved,** and there is no error.
 - **A changed field counts as a text change** unless it is named in `gradefields`.
 - **The numbers in `change_level` are fixed.** Editors and regrade messages of the grading methods use them.

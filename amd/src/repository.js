@@ -46,3 +46,44 @@ export const renderRemark = (contextid, remark) => fetchMany([{
     methodname: 'local_gradinglib_render_remark',
     args: {contextid, remark},
 }])[0];
+
+/**
+ * List the course material the AI assistant can read.
+ *
+ * @param {String} component the grading method, such as gradingform_example
+ * @param {Number} areaid
+ * @returns {Promise}
+ */
+export const aiSources = (component, areaid) => fetchMany([{
+    methodname: `${component}_ai_sources`,
+    args: {areaid},
+}])[0];
+
+/**
+ * Run one turn of the AI assistant's conversation.
+ *
+ * @param {String} component the grading method, such as gradingform_example
+ * @param {Number} areaid
+ * @param {String} instruction the teacher's new instruction
+ * @param {Number[]} cmids course modules to read
+ * @param {Object[]} history earlier turns, oldest first, each {instruction, reply}
+ * @param {String} proposal the current proposal as JSON, or empty
+ * @returns {Promise}
+ */
+export const aiTurn = (component, areaid, instruction, cmids, history, proposal) => fetchMany([{
+    methodname: `${component}_ai_turn`,
+    args: {areaid, instruction, cmids, history, proposal},
+}])[0];
+
+/**
+ * Replace the grading form with a proposal, saved as a draft.
+ *
+ * @param {String} component the grading method, such as gradingform_example
+ * @param {Number} areaid
+ * @param {String} proposal the proposal as JSON
+ * @returns {Promise}
+ */
+export const aiApply = (component, areaid, proposal) => fetchMany([{
+    methodname: `${component}_ai_apply`,
+    args: {areaid, proposal},
+}])[0];

@@ -20,6 +20,7 @@ because a grading method needs it.
 | `text_formatter` | Turns a remark written in Markdown into safe HTML, or into plain text |
 | `local_gradinglib/remarkpreview` | Shows a marker how a remark will look |
 | `local_gradinglib/commentchooser` | Lets a marker insert a frequently used comment into a remark |
+| `ai\*`, `external\ai_*`, `local_gradinglib/aiassistant` | An AI assistant that proposes grading forms in a conversation with the teacher |
 | `local_gradinglib/repository`, `renderTexts()` | Shows Markdown texts as they will look, through the web service `local_gradinglib_render_text` |
 
 The classes are in the namespace `local_gradinglib`. Each grading method keeps its own database tables, and passes their
@@ -35,7 +36,7 @@ names in.
 In `version.php`:
 
 ```php
-$plugin->dependencies = ['local_gradinglib' => 2027010102];
+$plugin->dependencies = ['local_gradinglib' => 2027010103];
 ```
 
 In the controller, name your tables and fields once:
@@ -97,6 +98,30 @@ them from students.
 
 For the hint and the **Preview** button, render `local_gradinglib/remark_preview` under each remark with `target`, the id of
 the textarea, and `contextid`. Then call `watch(root)` of `local_gradinglib/remarkpreview`.
+
+### AI assistant
+
+The library reads the course material, talks to the site's AI provider, and shows the panel with the conversation. The
+method says what its forms look like:
+
+1. Extend `local_gradinglib\ai\form` as `gradingform_example\local\ai_form`. Its methods give the instructions to the AI, and
+   check, preview and save a proposal. **Check everything in `validate()`:** proposals come from the AI and from the browser.
+2. Extend `ai_sources`, `ai_turn` and `ai_apply` of `local_gradinglib\external` with empty classes of the same names in
+   `gradingform_example\external`. Register them in `db/services.php` as `gradingform_example_ai_sources` and so on.
+3. Add the capability `gradingform/example:useaiassistant`, and the setting `gradingform_example/enableai`, off by default.
+4. In the editor, show the button if the assistant is on and the user may use it:
+
+```php
+if (\local_gradinglib\ai\form::can_use('gradingform_example', $context)) {
+    echo html_writer::tag('button', get_string('aiassistant', 'local_gradinglib'),
+        ['type' => 'button', 'class' => 'btn btn-secondary', 'data-action' => 'local_gradinglib-aiassistant']);
+    $PAGE->requires->js_call_amd('local_gradinglib/aiassistant', 'init', ['gradingform_example', $areaid]);
+}
+```
+
+5. Say in the method's privacy provider that prompts are sent to the AI provider.
+
+Nothing is stored: the browser keeps the conversation, and sends it again with each instruction.
 
 ### Settings
 
