@@ -26,9 +26,12 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['insertcomment'] = 'Insert frequently used comment';
 $string['invalidrequest'] = 'The request is not valid.';
+$string['markdownhint'] = 'You can use Markdown, such as **bold**.';
 $string['pluginname'] = 'Grading library';
 $string['popoutmaximise'] = 'Maximise grading form';
 $string['popoutresize'] = 'Resize grading form';
 $string['popoutresizehelp'] = 'Use the arrow keys to change the size, with Shift for bigger steps. Home makes it as small as possible and End as large as possible.';
 $string['popoutsize'] = 'Grading form {$a->width} by {$a->height} pixels';
+$string['previewempty'] = 'There is no text to preview yet.';
+$string['previewremark'] = 'Preview of the remark';
 $string['privacy:metadata'] = 'The grading library doesn\'t store any personal data. Grading methods that use it store their own.';

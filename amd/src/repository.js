@@ -34,3 +34,15 @@ export const renderTexts = (contextid, texts) => fetchMany([{
     methodname: 'local_gradinglib_render_text',
     args: {contextid, texts},
 }])[0];
+
+/**
+ * Format a remark as it will be shown.
+ *
+ * @param {Number} contextid context of the activity
+ * @param {String} remark
+ * @returns {Promise<String>} HTML
+ */
+export const renderRemark = (contextid, remark) => fetchMany([{
+    methodname: 'local_gradinglib_render_remark',
+    args: {contextid, remark},
+}])[0];

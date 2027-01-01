@@ -2,6 +2,12 @@
 
 List every change here that a grading method has to follow, newest first.
 
+## 0.4.0
+
+- New: `text_formatter` turns a remark written in Markdown into safe HTML or plain text, and `local_gradinglib/remarkpreview`
+  shows a marker how it will look. To use them, save remarks with the format `FORMAT_MARKDOWN`, and show them with
+  `text_formatter::remark_html()` rather than `format_text()`, which would drop any HTML that was typed.
+
 ## 0.3.0
 
 - New: `local_gradinglib/commentchooser` and the template `local_gradinglib/comment_button`, for inserting frequently used
