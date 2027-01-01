@@ -21,6 +21,12 @@ by itself: install it because a grading method needs it.
 The classes are in the namespace `local_gradinglib`. Each grading method keeps its own database tables, and passes their
 names in.
 
+## Who uses it
+
+- A fork of core's marking guide, not released yet
+- [Matrix](https://github.com/marcusgreen/moodle-gradingform_matrix), `gradingform_matrix`, still has its own copies of this
+  code and is to switch next
+
 ## Using it in a grading method
 
 In `version.php`:
