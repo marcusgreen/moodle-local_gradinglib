@@ -1,7 +1,7 @@
 # Grading library (local_gradinglib)
 
-Shared code for Moodle's advanced grading methods (`gradingform_*` plugins). It has no screens of its own and does nothing
-by itself: install it because a grading method needs it.
+Shared code for Moodle's advanced grading methods (`gradingform_*` plugins). It does nothing by itself: install it
+because a grading method needs it.
 
 - **Requires:** Moodle 5.1 or later
 - **Installed in:** `public/local/gradinglib`
@@ -15,6 +15,7 @@ by itself: install it because a grading method needs it.
 | `definition_diff`, `change_summary`, `change_level` | Find what changed in a form, and whether existing grades need regrading |
 | `filling_repository` | Loads, saves, copies and deletes markings |
 | `grade_calculator` | The interface for calculating a grade |
+| `method_settings` | Puts the settings of each method that uses the library in Site administration |
 | `local_gradinglib/popout` | Adds a maximise button and a resize grip to the popped-out grading form in an assignment |
 | `local_gradinglib/repository`, `renderTexts()` | Shows Markdown texts as they will look, through the web service `local_gradinglib_render_text` |
 
@@ -31,7 +32,7 @@ names in.
 In `version.php`:
 
 ```php
-$plugin->dependencies = ['local_gradinglib' => 2026123100];
+$plugin->dependencies = ['local_gradinglib' => 2027010100];
 ```
 
 In the controller, name your tables and fields once:
@@ -62,6 +63,30 @@ import * as Popout from 'local_gradinglib/popout';
 
 Popout.watch(root);
 ```
+
+### Settings
+
+Moodle doesn't load `settings.php` of grading methods
+([MDL-65955](https://moodle.atlassian.net/browse/MDL-65955)). The library does it for every method that lists it as a
+dependency, and shows the page under **Site administration > Grades > Grading methods**. Write `settings.php` as in any other
+plugin, and give each setting the name of your method:
+
+```php
+$settings->add(new admin_setting_configcheckbox(
+    'gradingform_example/colour',
+    new lang_string('colour', 'gradingform_example'),
+    new lang_string('colour_desc', 'gradingform_example'),
+    1
+));
+```
+
+Moodle saves the values under that name, so they belong to the method and go when it is uninstalled. To link to the page:
+
+```php
+$url = \local_gradinglib\method_settings::url('example');
+```
+
+If a later Moodle loads these files itself, the library stops doing it, and the address of the page stays the same.
 
 ## License
 

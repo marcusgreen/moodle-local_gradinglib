@@ -12,6 +12,8 @@ Guidance for AI coding assistants, and for people new to the code. Keep it short
   Prefer adding an optional argument to changing one. Write every change that a method has to follow in `UPGRADING.md`, and
   raise the version.
 - **Add something only when two grading methods use it.** Until then it belongs in the method.
+  `method_settings` is an exception: it makes up for something missing in core, which every method with settings runs into.
+- **Settings belong to the method,** under its own name. Save one under `local_gradinglib` only if it applies to all methods.
 - **Not every method has levels.** Code must work when a criterion has none.
 - **Never edit Moodle core.**
 - **Validate on the server.** Ids come from the browser: `criteria_repository::save()` refuses those of another form.
@@ -32,6 +34,7 @@ Guidance for AI coding assistants, and for people new to the code. Keep it short
 - **A field that isn't in the lists given to `criteria_repository` is not loaded, compared or saved,** and there is no error.
 - **A changed field counts as a text change** unless it is named in `gradefields`.
 - **The numbers in `change_level` are fixed.** Editors and regrade messages of the grading methods use them.
+- **`method_settings` must do nothing once core loads the settings of grading methods** (MDL-65955), or pages appear twice.
 - `save()` doesn't start a transaction. The caller does, as it saves the definition too.
 - `filling_repository::save()` clears a field submitted as null, and keeps one that isn't submitted.
 
